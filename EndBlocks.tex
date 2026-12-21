@@ -1,0 +1,375 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage[square,comma,numbers]{natbib}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=4pt plus 1pt minus 1pt,parsep=0pt,partopsep=1pt,itemsep=3pt plus 1pt minus 1pt}
+\usepackage{amssymb,mathtools,amsthm}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,backgrounds,positioning,fit,decorations.pathreplacing}
+\ifdefined\pdfgentounicode
+  \InputIfFileExists{glyphtounicode.tex}{}{}
+  \pdfgentounicode=1
+\fi
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{observation}[theorem]{Observation}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\renewcommand{\bibfont}{\small}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 1pt}
+\setlength{\intextsep}{9pt plus 2pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{table}{\small}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{2pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}%
+}
+\newcommand{\paperheading}[2]{%
+  \hypersetup{pdftitle={#2},pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}}%
+  \begin{center}
+    {\Large\bfseries\boldmath #1\par}
+    \medskip
+    {\large Chengshuo Qiao\textsuperscript{a,}\footnotemark,\quad
+      Zhijun Lu\textsuperscript{a,}\footnotemark[1],\quad
+      Qirui Ying\textsuperscript{a,}\footnotemark[1]\par}
+    \smallskip
+    {\small\itshape\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China\par}
+  \end{center}%
+  \footnotetext{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}}
+\newcommand{\paperabstract}[2]{%
+  \begingroup\small
+  \noindent\textbf{Abstract.}\quad #1\par\smallskip
+  \noindent\textbf{Keywords.}\quad\textit{#2}\par
+  \endgroup
+  \begingroup\linespread{0.94}\small\tableofcontents\endgroup}
+\renewcommand{\bibsection}{\section*{\refname}\addcontentsline{toc}{section}{\refname}}
+
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\definecolor{ink}{gray}{0}
+\definecolor{navy}{gray}{0.05}
+\definecolor{muted}{gray}{0.28}
+\definecolor{linecolor}{gray}{0.35}
+\definecolor{teal}{RGB}{24,83,100}
+\definecolor{water}{RGB}{235,242,244}
+\definecolor{ember}{RGB}{151,55,38}
+\providecommand{\Doi}[2]{\href{https://doi.org/#1}{\emph{#2}}}
+\newcommand{\V}[1]{\lvert V(#1)\rvert}
+\newcommand{\E}[1]{\lvert E(#1)\rvert}
+\tikzset{
+  vtx/.style={circle,fill=navy,inner sep=1.9pt},
+  hot/.style={circle,fill=ember,inner sep=2.2pt},
+  cold/.style={circle,fill=teal,inner sep=2.2pt},
+  edge/.style={line width=.9pt,draw=navy},
+  imp/.style={line width=1.2pt,draw=ember},
+  col/.style={line width=1pt,draw=teal},
+  lab/.style={font=\small,text=navy},
+  txt/.style={font=\small\bfseries,text=teal}
+}
+
+\begin{document}
+\paperheading{End Blocks after Deleting an Odd Cycle\\from a Critical Graph}{End Blocks after Deleting an Odd Cycle from a Critical Graph}
+
+\paperabstract{Krusenstjerna-Hafstr\o m and Toft asked whether every $4$-critical graph contains an induced odd cycle whose deletion leaves a connected graph with at most two end blocks. We answer this question in the negative. For each integer $s\geq3$, we construct a $3$-connected $4$-critical graph of order $8s+8$ in which the minimum number of such end blocks is $s-1$. We also show that the number of end blocks of any prescribed minimum order can be arbitrarily large, even if the odd cycle is allowed to have chords.}{critical graph, nonseparating cycle, induced odd cycle, end block}
+
+\section{Introduction}
+
+All graphs considered in this paper are finite and simple. A graph $G$ is \emph{$4$-critical} if $\chi(G)=4$ and each proper subgraph of $G$ is $3$-colorable. A cycle $C$ of $G$ is \emph{nonseparating} if $G-V(C)$ is connected. A \emph{block} of a connected graph is a maximal connected subgraph without a cut vertex. In particular, each bridge forms a block. An \emph{end block} is a block containing exactly one cut vertex of the graph.
+
+In 1980, Krusenstjerna-Hafstr\o m and Toft~\cite{KT} proved that every $4$-critical graph $G$ contains a nonseparating induced odd cycle $C$. They also gave an example showing that one cannot always require $G-V(C)$ to be $2$-connected, and asked the following question.
+
+\begin{question}[{\cite{KT}, see also \cite[Problem~6.9]{JT}}]\label{question}
+Does every $4$-critical graph $G$ contain an induced odd cycle $C$ such that $G-V(C)$ is connected and has at most two end blocks?
+\end{question}
+
+For a $4$-critical graph $G$, let $\beta(G)$ be the minimum number of end blocks of $G-V(C)$ over all nonseparating induced odd cycles $C$ of $G$. Denote by $\beta^*(G)$ the corresponding minimum when $C$ is allowed to have chords. Our first result shows that no constant can replace two in \textbf{Question~\ref{question}}.
+
+\begin{theorem}\label{thm:ends}
+For integers $s\geq3$ and $1\leq t<s$, there exists a $3$-connected $4$-critical graph $G=G(s,t)$ with
+\[
+ \V{G}=8s+8,\qquad \E{G}=16s+16,\qquad \beta(G)=s-1.
+\]
+For $s\geq4$, we have $\beta^*(G)\geq s-2$, with equality if $\max\{t,s-t\}\geq3$.
+\end{theorem}
+
+In particular, $G(4,2)$ is a counterexample of order $40$. The $s-1$ end blocks attaining $\beta(G)$ in our construction are single edges. We next show that the number of end blocks can be arbitrarily large even if we count only those of sufficiently large order.
+
+\begin{theorem}\label{thm:cyclic}
+For integers $s\geq3$, $1\leq t<s$ and $r\geq0$, there exists a $3$-connected $4$-critical graph $H=H_r(s,t)$ of order $(28+20r)s+8$ and size $2\V{H}$ satisfying the following.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=3pt]
+\item For each nonseparating induced odd cycle $C$ of $H$, the graph $H-V(C)$ has at least $s$ end blocks of order at least $6+5r$. For some triangle $C$, it has exactly $s$ end blocks, one of order $6+5r$ and the others of order $7+5r$.
+\item For each nonseparating odd cycle $C$ of $H$, the graph $H-V(C)$ has at least $s-1$ end blocks of order $7+5r$. Moreover, $\beta^*(H)=s-1$ if $r=0$ and $\beta^*(H)=s$ if $r\geq1$.
+\end{enumerate}
+\end{theorem}
+
+In particular, $H_0(3,2)$ has $92$ vertices, and the deletion of any nonseparating induced odd cycle leaves at least three end blocks containing cycles.
+
+The graph $G(s,t)$ is obtained from an $8$-cycle with its four diameters. We add vertices so that deleting the diameters leaves a bipartite graph and the ends of each diameter have $s$ common neighbors of degree three. Every odd cycle contains a diameter, and an induced cycle containing it can contain at most one of these common neighbors. Thus the remaining common neighbors become leaves whenever the deletion of the cycle leaves a connected graph. To obtain $H_r(s,t)$, we replace these vertices of degree three by larger bipartite graphs. The replacement preserves both $4$-criticality and $3$-connectivity.
+
+\section{The Construction of the Critical Graphs}\label{construction}
+
+Let $v_0v_1\cdots v_7v_0$ be a cycle, where the subscripts are taken modulo eight. Add the four edges $v_iv_{i+4}$ for $0\leq i\leq3$, which we call \emph{rungs}. Write $R_i=(v_i,v_{i+4})$ for $0\leq i\leq4$. Note that $R_4$ is the reverse of $R_0$. Put $h_0=h_2=t$ and $h_1=h_3=s-t$. See Figure~\ref{fig:rungs}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.00cm,y=1.32cm]
+\foreach \i/\j in {0/4,1/5,2/6,3/7,4/0}{
+ \draw[imp] (\i,0)--(\i,1);
+ \node[lab,above=3pt] at (\i,1) {$v_{\i}$};
+ \node[lab,below=3pt] at (\i,0) {$v_{\j}$};
+}
+\foreach \i/\h in {0/t,1/s-t,2/t,3/s-t}{
+ \draw[edge] (\i,0)--++(1,0);
+ \draw[edge] (\i,1)--++(1,0);
+ \node[txt] at ({\i+.5},.5) {$h_{\i}=\h$};
+}
+\foreach \i in {0,...,4}{\foreach \j in {0,1}{\node[hot] at (\i,\j) {};}}
+\end{tikzpicture}
+\caption{The four rungs. The two copies of each of $v_0$ and $v_4$ are identified.}
+\label{fig:rungs}
+\end{figure}
+
+For each $0\leq i\leq3$, write $R_i=(a,b)$, $R_{i+1}=(c,d)$ and $m=2h_i$. The edges $ac$ and $bd$ belong to the $8$-cycle. Add a path $ay_1y_2\cdots y_md$ and $m$ vertices $z_1,\ldots,z_m$ with
+\[
+ N(z_j)=
+ \begin{cases}
+ \{y_j,c,d\} &\text{if $j$ is odd},\\
+ \{y_j,a,b\} &\text{if $j$ is even}.
+ \end{cases}
+\]
+All added vertices are distinct. We call the subgraph consisting of these vertices, the two rungs, the edges $ac,bd$ and the added edges the \emph{interval} between $R_i$ and $R_{i+1}$. See Figure~\ref{fig:path}. Each interval contributes $4h_i$ new vertices and $8h_i+1$ new edges. Since $\sum_{i=0}^3h_i=2s$, the resulting graph $G(s,t)$ has $8s+8$ vertices and $16s+16$ edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.01cm,y=.87cm]
+\coordinate (a) at (0,0); \coordinate (b) at (0,-2.2);
+\coordinate (d) at (12,0); \coordinate (c) at (12,2.2);
+\draw[imp] (a)--(b) (c)--(d);
+\draw[edge,rounded corners=6pt] (a)--(0,2.2)--(c);
+\draw[edge,rounded corners=6pt] (b)--(12,-2.2)--(d);
+\draw[edge] (a)--(d);
+\foreach \j/\x/\e in {1/2.25/1,2/4.75/-1,3/7.25/1,4/9.75/-1}{
+ \coordinate (y\j) at (\x,0);
+ \coordinate (z\j) at (\x,{\e*1.18});
+ \draw[col] (y\j)--(z\j);
+ \ifodd\j
+  \draw[col] (c)--(z\j)--(d);
+ \else
+  \draw[col] (a)--(z\j)--(b);
+ \fi
+}
+\foreach \j in {1,...,4}{
+ \node[vtx] at (y\j) {};
+ \node[cold] at (z\j) {};
+ \ifodd\j
+  \node[lab,left=3pt] at (z\j) {$z_{\j}$};
+  \node[lab,below=2pt,fill=white,inner sep=1pt] at (y\j) {$y_{\j}$};
+ \else
+  \node[lab,right=3pt] at (z\j) {$z_{\j}$};
+  \node[lab,above=2pt,fill=white,inner sep=1pt] at (y\j) {$y_{\j}$};
+ \fi
+}
+\foreach \v in {a,b}{\node[hot,label={[navy]left:\small$\v$}] at (\v) {};}
+\foreach \v in {c,d}{\node[hot,label={[navy]right:\small$\v$}] at (\v) {};}
+\end{tikzpicture}
+\caption{The interval between $(a,b)$ and $(c,d)$ when $h_i=2$. Only marked points are vertices.}
+\label{fig:path}
+\end{figure}
+
+In a $3$-coloring, append the missing color to the ordered pair of colors on each rung. We define the \emph{sign} of the ordered rung to be the sign of the resulting permutation of $(1,2,3)$.
+
+\begin{lemma}\label{sign}
+Suppose that the ends of each of the two rungs of an interval have been given distinct colors from $\{1,2,3\}$.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=3pt]
+\item The coloring extends to the interval if and only if the ordered rungs have the same sign and different missing colors.
+\item If the ordered rungs have opposite signs, then the coloring extends to the other three intervals.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $P,Q$ be the sets of colors on $(a,b)$ and $(c,d)$, respectively. Each $z_j$ must receive the missing color of the rung to which it is adjacent. Hence the color of $y_j$ belongs to $Q$ for odd $j$ and to $P$ for even $j$. If $P=Q$, the edges $ac,bd$ force the colors on the two rungs to occur in reverse orders. In particular, $a,d$ have the same color, which is impossible since the $a,d$-path has odd length and uses only the two colors in $P$.
+
+If $P\neq Q$, we can color the path by using the color in $Q\setminus P$ for odd $j$ and the color in $P\setminus Q$ for even $j$. It remains to check $ac$ and $bd$. Since the missing colors differ, both edges are properly colored if and only if the two permutations differ in all three positions. This is equivalent to their relative permutation being a $3$-cycle, or equivalently, to the two signs being equal. This proves (i).
+
+For (ii), consider the chain of the other three intervals, starting at $(c,d)$ and ending at $(b,a)$. When passing from $R_4$ to $R_0$, reverse the order of all subsequent rungs. This does not affect (i), since reversing both rungs of an interval changes both signs and preserves both missing colors. The first and last rungs of the chain now have the same sign. Give this sign to both intermediate rungs. Choose the first intermediate missing color different from the initial one and the second different from both its predecessor and the final one. The sign and the missing color determine the ordered pair of colors uniquely. Thus (i) applies to all three intervals.
+\end{proof}
+
+\begin{lemma}\label{critical}
+The graph $G(s,t)$ is $4$-critical and $3$-connected.
+\end{lemma}
+\begin{proof}
+By \textbf{Lemma~\ref{sign}}(i), a $3$-coloring of $G(s,t)$ would give $R_0$ and $R_4$ the same sign, a contradiction. We show that $G(s,t)-e$ is $3$-colorable for every edge $e$.
+
+Suppose first that $e$ is not a rung. Consider the interval containing $e$ and use the notation in Figure~\ref{fig:path}. We give its two rungs opposite signs, so the other three intervals can be colored by \textbf{Lemma~\ref{sign}}(ii). If $e=ac$ or $e=bd$, give $(a,b)$ the colors $(1,2)$ and $(c,d)$ the colors $(1,3)$ or $(3,2)$, respectively. The surviving edge among $ac,bd$ is properly colored. Since the two sets of colors differ, the path and all $z_j$ can be colored as in the proof of \textbf{Lemma~\ref{sign}}(i).
+
+For every other such $e$, give $(a,b)$ and $(c,d)$ the colors $(1,2)$ and $(2,1)$, respectively. Both $ac$ and $bd$ are properly colored. If $e$ is a path edge, alternate colors $1,2$ from the two ends of the path up to the deleted edge and give every $z_j$ color $3$. If $e$ is incident with $z_j$, give $y_j$ color $3$ and alternate colors $1,2$ from the ends up to $y_j$. Give each $z_\ell$ with $\ell\neq j$ color $3$. Since $z_j$ has only two remaining neighbors, it can also be colored.
+
+Finally, let $e$ be a rung. Give its two ends color $1$. Order the three remaining rungs along the chain as above and give them the same sign and the color sets $\{2,3\},\{1,2\},\{2,3\}$, respectively. The two intervals between them can be colored by \textbf{Lemma~\ref{sign}}(i). In each of the other two intervals, the surviving rung has colors $2,3$, so both $ac$ and $bd$ are properly colored. Give $y_j$ color $1$ if $z_j$ is adjacent to the ends of $e$, and color $2$ otherwise. These colors alternate, with color $2$ next to the deleted rung and color $1$ next to the surviving rung. Each $z_j$ sees at most two colors, as required.
+
+Since $G(s,t)$ has no isolated vertices, every proper subgraph is contained in some $G(s,t)-e$. Restoring $e$ and giving one of its ends a fourth color proves $4$-criticality.
+
+The $8$-cycle together with its rungs remains connected after deleting at most two vertices. Indeed, for two nonadjacent vertices we may by symmetry delete $v_0,v_j$ with $2\leq j\leq4$, and then $v_1v_5$ joins the two remaining paths. Each $y_j$ has three paths to distinct vertices of the $8$-cycle meeting only at $y_j$. Two go along the path to $a$ and $d$, and the third goes through $z_j$ to $b$ or $c$. For $z_j$, use its two edges to its rung and a path through $y_j$ to the opposite rung. At least one of the three paths from any surviving vertex remains after two deletions. This proves $3$-connectivity.
+\end{proof}
+
+\section{The Number of End Blocks}\label{small}
+
+Deleting the four rungs of $G(s,t)$ leaves a bipartite graph. Indeed, use the parity of the subscripts on the $8$-cycle and extend alternately along each added path. This is possible since $a,d$ lie in different parts and the path has odd length. The three neighbors of each $z_j$ then lie in the same part. Thus every odd cycle contains a rung.
+
+For a rung $ab$, let $S$ consist of the vertices $z_j$ adjacent to its two ends in the two intervals containing $ab$. Then $|S|=t+(s-t)=s$. We shall use the following observation for both constructions.
+
+\begin{lemma}\label{ear}
+The graph $G(s,t)-(\{a,b\}\cup S)$ is $2$-connected. Moreover, in the interval starting at $(a,b)$, we may further delete $y_{\ell+1},\ldots,y_m$ for any odd $\ell$ with $3\leq\ell<m$, and the resulting graph is still $2$-connected.
+\end{lemma}
+\begin{proof}
+The three remaining rungs and the edges of the $8$-cycle joining them form a $2$-connected ladder. Adding a path with distinct ends in a $2$-connected graph and all internal vertices new preserves $2$-connectivity. Indeed, after deleting any vertex, each remaining part of the path still meets the remaining connected graph.
+
+Add the paths in the two intervals with both rungs present. In the interval ending at the deleted rung, use the notation of Figure~\ref{fig:path} locally, so that $c,d$ are deleted. Add the path $ay_1\cdots y_mz_mb$. In the interval starting at the deleted rung, add $cz_1y_1\cdots y_md$ if no $y_j$ was deleted. Otherwise add $cz_1y_1\cdots y_\ell z_\ell d$. Here $z_1$ and $z_\ell$ are distinct and both remain since $\ell$ is odd and at least three. Each remaining $z_j$ not yet added is adjacent to the two ends of a surviving rung. Adding these vertices and all remaining edges proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:ends}}]
+In view of \textbf{Lemma~\ref{critical}} and the counts in \textbf{Section~\ref{construction}}, it remains to determine the bounds on $\beta$ and $\beta^*$. Let $C$ be a nonseparating odd cycle and let $ab$ be a rung of $C$. Each vertex of $S$ on $C$ uses a cycle edge to $a$ or $b$, since it has only one other neighbor. Thus $|S\cap V(C)|\leq2$. If $C$ is induced, the presence of any $z\in S$ on $C$ implies that $C=abza$, so $|S\cap V(C)|\leq1$.
+
+For induced $C$ we have $s\geq3$, and for the bound on $\beta^*$ we assume $s\geq4$. Thus at least two vertices of $S$ remain. Since $\V{G(s,t)}$ is even and $C$ is odd, the connected graph $G(s,t)-V(C)$ has at least three vertices. Each remaining vertex of $S$ has degree at most one, and hence is a leaf. Their incident edges are distinct end blocks. This proves the two lower bounds.
+
+For the first equality, take $C=abza$ with $z\in S$. By \textbf{Lemma~\ref{ear}}, deleting the other $s-1$ vertices of $S$ from the remainder leaves a $2$-connected graph. These $s-1$ leaves are attached at distinct path vertices. Since $s-1\geq2$, the $2$-connected block contains at least two cut vertices, and the leaf edges are precisely the end blocks.
+
+If $h_i\geq3$ for some $i$, use the interval of Figure~\ref{fig:path} with $m=2h_i$ and take the cycle
+\[
+ a z_{m-2} y_{m-2} y_{m-1} y_m z_m b a.
+\]
+It contains precisely two vertices of $S$. By \textbf{Lemma~\ref{ear}} with $\ell=m-3\geq3$, the remaining graph consists of a $2$-connected block with $s-2$ leaves attached at distinct vertices. Since $s\geq4$, it has exactly $s-2$ end blocks.
+\end{proof}
+
+For $3\leq s\leq8$ and $1\leq t<s$, we also checked criticality and connectivity and enumerated the induced odd cycles of $G(s,t)$. For example, $G(4,2)$ has $244$ induced odd cycles, of which $163$ are separating. Of the remaining $81$, exactly $16$ leave three end blocks and $65$ leave four.
+
+\section{End Blocks of Large Order}\label{large}
+
+\subsection{Replacing a vertex of degree three}
+
+Let $u$ be a vertex of degree three with neighbors $a,b,y$. Delete $u$ and add six vertices $p,q,A,B,C,D$. The new edges are specified by
+\[
+ N(A)=\{a,b,p,q\},\quad N(B)=\{a,y,p\},\quad
+ N(C)=\{b,y,q\},\quad N(D)=\{p,q,y\}.
+\]
+We call $a,b,y$ the terminals of the replacement and the six new vertices its interior. See Figure~\ref{fig:replace}.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{.46\linewidth}
+\centering
+\begin{tikzpicture}[x=.92cm,y=.85cm]
+\coordinate(a) at (0,3.35); \coordinate(b) at (5,3.35);
+\coordinate(y) at (2.5,-.3);
+\coordinate(A) at (2.5,3.35); \coordinate(B) at (0,1.2); \coordinate(C) at (5,1.2);
+\coordinate(p) at (1.37,1.95); \coordinate(q) at (3.63,1.95);
+\coordinate(D) at (2.5,1.04);
+\draw[edge] (a)--(A)--(b) (a)--(B)--(p)--(A)--(q)--(C)--(b);
+\draw[col] (B)--(y)--(C) (p)--(D)--(q) (D)--(y);
+\foreach \v/\pos in {a/above,b/above,y/below}{\node[hot,label={[navy]\pos:\small$\v$}] at (\v) {};}
+\foreach \v/\pos in {A/above,B/left,C/right,p/left,q/right,D/right}{\node[cold,label={[navy]\pos:\small$\v$}] at (\v) {};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.51\linewidth}
+\centering\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Deleted edge & $(\varphi(p),\varphi(q))$\\
+\midrule
+$Aa$ or $Ap$ & $(3,2)$\\
+$Ab$ or $Aq$ & $(1,3)$\\
+Any edge at $B$ & $(2,2)$\\
+Any edge at $C$ & $(1,1)$\\
+Any edge at $D$ & $(1,2)$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{The replacement of $u$ and the colors of $p,q$ after an edge deletion when $(\varphi(a),\varphi(b),\varphi(y))=(1,2,3)$.}
+\label{fig:replace}
+\end{figure}
+
+\begin{lemma}\label{replace}
+The replacement preserves $4$-criticality. It also preserves $j$-connectivity for $j\in\{2,3\}$.
+\end{lemma}
+\begin{proof}
+A $3$-coloring $\varphi$ of the terminals extends to the interior if and only if the terminals use at most two colors. Indeed, in this case give $p,q$ the color of $y$. Each of $A,B,C,D$ now sees at most two colors and they are pairwise nonadjacent. Otherwise, by permuting colors, let $(\varphi(a),\varphi(b),\varphi(y))=(1,2,3)$. To color $A$ we need $\varphi(p),\varphi(q)\in\{1,2\}$. Then $B$ forces $\varphi(p)=1$ and $C$ forces $\varphi(q)=2$, leaving no color for $D$.
+
+Suppose the original graph is $4$-critical. The equivalence above shows that the new graph is not $3$-colorable and becomes $3$-colorable on deleting any surviving old edge. For a new edge, first $3$-color the original graph with $u$ deleted. Its neighbors have three distinct colors, since otherwise we could color $u$. After renaming the colors, use the row of Figure~\ref{fig:replace} corresponding to the deleted edge. In each row, every one of $A,B,C,D$ has at most two colors on its remaining neighbors. This proves $4$-criticality.
+
+Suppose now that the original graph is $j$-connected and delete fewer than $j$ vertices of the new graph. If the whole interior survives, it is connected and joins all surviving terminals. Hence any path through $u$ in the original graph avoiding the deletions can be replaced by a walk in the new graph, and the new graph remains connected.
+
+Otherwise the original graph with $u$ and the deleted old vertices removed is connected, since fewer than $j$ old vertices have been removed in total. It suffices to join every surviving interior vertex to a surviving terminal. If all terminals survive, each remaining vertex among $A,B,C,D$ has a terminal neighbor, and each of $p,q$ has three neighbors among $A,B,C,D$, at least one of which survives. If one terminal is deleted, only one interior vertex is deleted. Each surviving vertex among $A,B,C$ still has a terminal neighbor. The vertices $p,q$ each have two neighbors among $A,B,C$, and $D$, if present, has at least one of $p,q$. This proves the second assertion.
+\end{proof}
+
+\subsection{The second construction}
+
+In $G(s,t)$ replace each $z_j$, taking $a,b$ to be the ends of its rung and $y=y_j$. In each replacement, perform $r$ further replacements, each time at the most recently added $D$, with its neighbors $p,q,y$ as terminals in this order. Denote the resulting graph by $H_r(s,t)$. There are $4s$ vertices $z_j$ in $G(s,t)$, and each operation adds five vertices and ten edges. Hence $H_r(s,t)$ has order $8s+8+20s(r+1)=(28+20r)s+8$ and size twice its order. By \textbf{Lemmas~\ref{critical} and~\ref{replace}}, it is $3$-connected and $4$-critical.
+
+Write $I$ for the set of all interior vertices remaining from the $r+1$ replacements of one $z_j$. We continue to denote the vertices $A,B,C,p,q$ of the first replacement by these letters. The only neighbors of $I$ outside $I$ are $a,b,y$. After deleting the rungs, the bipartition of \textbf{Section~\ref{small}} extends to $H_r(s,t)$, since at each replacement the three terminals, together with the new $p,q$, lie in the same part. The part of $I$ containing $A$ has $4+3r$ vertices and the other has $2+2r$, since each further replacement deletes one vertex of the first part and adds four to that part and two to the other.
+
+Both $H_r(s,t)[I\cup\{y\}]$ and $H_r(s,t)[(I\setminus\{A\})\cup\{y\}]$ are $2$-connected, of orders $7+5r$ and $6+5r$, respectively. For $r=0$, the second graph contains the spanning cycle $yBpDqCy$, and $A$ is adjacent to $p,q$. Each further replacement preserves $2$-connectivity by \textbf{Lemma~\ref{replace}}.
+
+\subsection{The intersection of an odd cycle with the interiors}
+
+\begin{lemma}\label{intersection}
+Let $Z$ be a nonseparating odd cycle of $H_r(s,t)$ containing the rung $ab$. Consider the $s$ interiors corresponding to the vertices of $S$ in \textbf{Section~\ref{small}}. Then $Z$ meets at most one of them. If it meets $I$, then the following hold.
+\begin{enumerate}[label=\textup{(\roman*)},itemsep=2pt,topsep=3pt]
+\item If $Z$ is induced, then $Z=abAa$.
+\item If $r\geq1$, then $I\setminus V(Z)\neq\emptyset$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $P$ be the $a,b$-path obtained by deleting the edge $ab$ from $Z$. Any maximal subpath of $P$ in $I$ has two distinct neighbors on $P$ outside $I$, both in $\{a,b,y\}$. Thus at least one of these neighbors is an end of $P$. In particular, $P$ meets at most two interiors. If it meets two, then in each of them it goes from a rung end to the corresponding $y$, or conversely. All three terminals of each of these interiors are deleted. Since $s\geq3$, another interior survives, and the connectivity of $H_r(s,t)-V(Z)$ implies that $P$ contains every vertex of each of the two visited interiors. However, the internal vertices of a path between two terminals in one replacement have part sizes differing by one, whereas the two parts of $I$ differ by $2+r$. This is a contradiction.
+
+Suppose $P$ meets $I$. All other $s-1$ interiors remain, and so do their vertices $y$, since deleting all three terminals of any of them would separate it from another. If $Z$ is induced and contains $A$, then $Z=abAa$, since $A$ is adjacent to both $a$ and $b$. Otherwise, if $Z$ is induced and avoids $A$, it must also avoid the corresponding $y$, since $A$ would be separated from the other interiors if all three terminals were deleted. Hence $P$ lies in $I$ except for its ends. As $P$ avoids $A$, it starts with $aBp$ and ends with $qCb$. Deleting $Z$ now isolates $A$, again a contradiction. This proves (i).
+
+For (ii), the vertices of $P$ in $I$ occur in at most two subpaths, since each such subpath uses an edge to $a$ or $b$. Each subpath contains at most one more vertex of the first part of $I$ than of the second. Thus $P$ cannot contain all of $I$ when $2+r>2$.
+\end{proof}
+
+\begin{proof}[Proof of \textbf{Theorem~\ref{thm:cyclic}}]
+Let $H=H_r(s,t)$ and let $Z$ be a nonseparating odd cycle of $H$. Since deleting the rungs leaves a bipartite graph, $Z$ contains a rung $ab$. By \textbf{Lemma~\ref{intersection}}, at least $s-1$ of the corresponding interiors survive together with their vertices $y$. Each induces, together with $y$, a $2$-connected subgraph of order $7+5r$ attached to the rest of $H-V(Z)$ only at $y$. It is therefore an end block. If $Z$ is induced and meets one of the interiors, it deletes only $A$ from that interior and leaves $y$. The same argument gives an additional end block of order $6+5r$.
+
+For equality in (i), take $Z=abAa$. Outside the $s$ interiors, $H-V(Z)$ is obtained from $G(s,t)-(\{a,b\}\cup S)$ by replacing the vertices $z_j$ belonging to the other rungs. It is $2$-connected by \textbf{Lemmas~\ref{ear} and~\ref{replace}}. The $s$ interiors are attached to this block at distinct vertices, so the block contains at least two cut vertices. Hence the $s$ end blocks already found are all the end blocks.
+
+Suppose $r\geq1$ and $Z$ meets an interior $I$. By \textbf{Lemma~\ref{intersection}}(ii), some vertex of $I$ survives. Connectivity implies that $y$ also survives, and the remaining vertices of $I$ are attached to the rest of the graph only through $y$. They therefore give at least one further end block. Indeed, in the connected subgraph induced by $(I\setminus V(Z))\cup\{y\}$, choose a block farthest from $y$ in the block-cutpoint tree, rooted at $y$ if it is a cut vertex of the subgraph and at its unique block otherwise. If the subgraph has one block, its only cut vertex in $H-V(Z)$ is $y$. Otherwise a farthest block avoids $y$ and remains an end block of $H-V(Z)$. Thus $\beta^*(H)\geq s$, and the triangle above gives equality.
+
+It remains to attain $s-1$ when $r=0$. Choose an interval with $h_i\geq2$, which exists since $s\geq3$. In the replacement at $y=y_m$ with rung $ab$, take the cycle
+\[
+ a A p B y D q C b a.
+\]
+It deletes all six interior vertices and $y_m$. Outside the other $s-1$ interiors at $ab$, the remaining graph is $2$-connected by \textbf{Lemma~\ref{ear}} with $\ell=m-1\geq3$ and \textbf{Lemma~\ref{replace}}. The $s-1$ interiors are attached at distinct vertices, so the deletion leaves precisely $s-1$ end blocks.
+\end{proof}
+
+We also checked the color assignments in Figure~\ref{fig:replace} and the construction for three examples. In particular, $H_0(3,2)$ has $24$ nonseparating induced odd cycles.
+
+\Needspace{8\baselineskip}
+\par\medskip\noindent\textbf{Acknowledgement}\par\nobreak\smallskip\noindent
+This research was supported in part by the Youth Student Fundamental Research Funds of Shandong University.
+
+\par\medskip\noindent\textbf{Declaration on the Use of Generative AI}\par\nobreak\smallskip\noindent
+This work was carried out with the assistance of ChatGPT, which was used to explore possible proof strategies
+and perform some calculations. It was also used to improve the organization and clarity of the manuscript and
+to address potential inconsistencies or gaps.
+
+\begin{thebibliography}{2}
+\bibitem{JT} T.~R.~Jensen and B.~Toft, \emph{Graph Coloring Problems}, Wiley, 1995, \Doi{10.1002/9781118032497.ch6}{Chapter~6}, Section~6.9, p.~117.
+\bibitem{KT} U.~Krusenstjerna-Hafstr\o m and B.~Toft, \Doi{10.1007/BF01476588}{Special subdivisions of $K_4$ and $4$-chromatic graphs}, \emph{Monatsh. Math.} \textbf{89} (1980), 101--109.
+\end{thebibliography}
+\end{document}
